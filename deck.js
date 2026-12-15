@@ -135,15 +135,7 @@
     else if (k === "End") go(TOTAL - 1);
   });
 
-  /* ---- rueda: un gesto = un paso ---- */
-  var locked = false;
-  window.addEventListener("wheel", function (e) {
-    if (overviewOpen || viewerOpen || locked || (e.target.closest && e.target.closest(".mscroll"))) return;
-    var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-    if (Math.abs(d) < 28) return;
-    locked = true; d > 0 ? next() : prev();
-    setTimeout(function () { locked = false; }, 900);
-  }, { passive: true });
+  /* (la rueda ya no cambia de slide: solo click, teclado y swipe en táctil) */
 
   /* ---- swipe ---- */
   var t0 = null;
@@ -200,8 +192,13 @@
     pv.src = "assets/posts/hero.mp4";
   })();
   function syncSlideVideo() {
-    if (!heroVideo) return;
-    if (index === 1 && !viewerOpen) { var p = slideVid.play(); if (p && p.catch) p.catch(function () {}); } else slideVid.pause();
+    if (heroVideo) {
+      if (index === 1 && !viewerOpen) { var p = slideVid.play(); if (p && p.catch) p.catch(function () {}); } else slideVid.pause();
+    }
+    // GIF del newsletter (video): solo corre mientras se ve la slide Mail; ambos mockups sincronizados
+    Array.prototype.forEach.call(document.querySelectorAll("#canvas .mail-vid"), function (v) {
+      if (index === 2) { try { v.currentTime = 0; } catch (e) {} var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause();
+    });
   }
   POSTS.forEach(function (p, i) {
     var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Post " + (i + 1));
@@ -252,15 +249,16 @@
   var scrollers = Array.prototype.map.call(document.querySelectorAll("#canvas .mscroll"), function (vp) {
     return { vp: vp, inner: vp.firstChild, y: 0, target: 0, max: 0 };
   });
-  var interacted = false, raf = 0;
-  function markSeen() { interacted = true; Array.prototype.forEach.call(document.querySelectorAll("#canvas .scroll"), function (e) { e.classList.add("seen"); }); }
+  var raf = 0;
+  var cues = document.querySelectorAll("#canvas .scroll");
+  function markSeen(s) { s.seen = true; var e = cues[scrollers.indexOf(s)]; if (e) e.classList.add("seen"); }
   function scaleNow() { return stage.clientWidth / W; }
   function measure() {
     scrollers.forEach(function (s) { s.max = Math.max(0, s.inner.offsetHeight - s.vp.clientHeight); });
   }
-  function ratioSet(r) {
+  function ratioSet(s, r) {
     r = Math.max(0, Math.min(1, r));
-    scrollers.forEach(function (s) { s.target = r * s.max; });
+    s.target = r * s.max;
     if (!raf) raf = requestAnimationFrame(tick);
   }
   function ratioOf(s) { return s.max ? s.target / s.max : 0; }
@@ -271,11 +269,15 @@
       if (Math.abs(d) > 0.2) { s.y += d * 0.16; moving = true; } else s.y = s.target;
       s.inner.style.transform = "translate3d(0," + (-s.y).toFixed(2) + "px,0)";
     });
+    scrollers.forEach(function (s, k) {
+      var pr = s.max ? Math.max(0, Math.min(1, s.y / s.max)) : 0;
+      if (cues[k]) cues[k].style.setProperty("--p", pr.toFixed(3));
+    });
     if (moving) raf = requestAnimationFrame(tick);
   }
   scrollers.forEach(function (s) {
     var drag = null;
-    function by(dy) { var m = s.max || 1; ratioSet((s.target + dy) / m); markSeen(); }
+    function by(dy) { var m = s.max || 1; ratioSet(s, (s.target + dy) / m); markSeen(s); }
     s.vp.addEventListener("wheel", function (e) {
       if (!s.max) return;
       var atEnd = (e.deltaY > 0 && s.target >= s.max - 0.5) || (e.deltaY < 0 && s.target <= 0.5);
@@ -287,8 +289,8 @@
       drag = { y: e.clientY, t: s.target }; s.vp.classList.add("grabbing"); s.vp.setPointerCapture(e.pointerId); e.stopPropagation();
     });
     s.vp.addEventListener("pointermove", function (e) {
-      if (!drag) return; markSeen();
-      ratioSet((drag.t - (e.clientY - drag.y) / scaleNow()) / s.max);
+      if (!drag) return; markSeen(s);
+      ratioSet(s, (drag.t - (e.clientY - drag.y) / scaleNow()) / s.max);
     });
     function end(e) { if (!drag) return; drag = null; s.vp.classList.remove("grabbing"); }
     s.vp.addEventListener("pointerup", end); s.vp.addEventListener("pointercancel", end);
@@ -321,10 +323,10 @@
     // slide 3: el newsletter se desliza solo para mostrar que se puede recorrer
     if (i === 2) {
       measure(); scrollers.forEach(function (s) { s.target = 0; });
-      if (!interacted) {
-        demoT.push(setTimeout(function () { if (!interacted) ratioSet(0.16); }, 2200));
-        demoT.push(setTimeout(function () { if (!interacted) ratioSet(0); }, 3900));
-      }
+      scrollers.forEach(function (s) {
+        demoT.push(setTimeout(function () { if (!s.seen) ratioSet(s, 0.16); }, 2200));
+        demoT.push(setTimeout(function () { if (!s.seen) ratioSet(s, 0); }, 3900));
+      });
     }
   }
 
