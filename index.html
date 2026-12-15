@@ -21,49 +21,65 @@
 
         <!-- 01 · Portada -->
         <article class="slide dark" data-title="Portada" data-bg="#101010">
-          <div class="fg t-top l"><span class="a" style="--i:0">15 DIC 2026</span></div>
-          <div class="fg t-top c"><span class="a" style="--i:1">B+D KIDS</span></div>
-          <div class="fg t-top r"><span class="a" style="--i:2">REGALOS CON MAGIA</span></div>
-          <div class="fg t-bot l"><span class="a" style="--i:3">BUENOS AIRES</span></div>
-          <div class="fg t-bot r"><span class="a" style="--i:4">ARGENTINA</span></div>
+          <div class="fg t-top l"><span data-split="char">15 DIC 2026</span></div>
+          <div class="fg t-top c"><span data-split="char">B+D KIDS</span></div>
+          <div class="fg t-top r"><span data-split="char">REGALOS CON MAGIA</span></div>
+          <div class="fg t-bot l"><span data-split="char">BUENOS AIRES</span></div>
+          <div class="fg t-bot r"><span data-split="char">ARGENTINA</span></div>
         </article>
 
         <!-- 02 · Redes · Grilla -->
         <article class="slide light" data-title="Redes · Grilla" data-bg="#e1e1e1">
-          <div class="tag"><i class="dot"></i><span class="a" style="--i:0">Redes</span></div>
-          <div class="folio a" style="--i:0">02 / 04</div>
-          <h1 class="title"><span class="mask"><span class="rise" style="--i:1">Grilla</span></span></h1>
+          <div class="tag"><i class="dot"></i><span data-split="char">Redes</span></div>
+          <div class="folio" data-split="char">02 / 04</div>
+          <h1 class="title"><span class="mask"><span class="rise" data-split="rise">Grilla</span></span></h1>
 
           <img class="pic phone-grilla z" style="--i:3" src="assets/phone-grilla.png" alt="Perfil de Instagram de B+D con el post de Regalos con Magia fijado en la grilla">
-          <p class="cap a" style="--i:4;left:50px;width:340px;text-align:center;left:49px">Perfil · Instagram ·1920 x 1080</p>
+          <p class="cap" data-split="word" style="left:49px;width:340px;text-align:center">Perfil · Instagram ·1920 x 1080</p>
 
           <img class="pic post z" style="--i:2" src="assets/post.jpg" alt="Post pinneado: Regalos con Magia, 20% OFF">
-          <p class="cap a" style="--i:4;left:1157px;width:713px;text-align:center">Post Pinneado · Video · 1080 × 1350</p>
+          
+          <div class="grid-clip" aria-label="Grilla de Instagram">
+            <button type="button" class="hit" data-post="0" style="left:0;top:0" aria-label="Ver post 1"><i class="hit-ic"></i></button>
+            <button type="button" class="hit" data-post="1" style="left:106.67px;top:0" aria-label="Ver post 2"><i class="hit-ic"></i></button>
+            <button type="button" class="hit" data-post="2" style="left:213.33px;top:0" aria-label="Ver post 3"><i class="hit-ic"></i></button>
+            <button type="button" class="hit" data-post="3" style="left:0;top:132.14px" aria-label="Ver post 4"><i class="hit-ic"></i></button>
+            <button type="button" class="hit" data-post="4" style="left:106.67px;top:132.14px" aria-label="Ver post 5"><i class="hit-ic"></i></button>
+            <button type="button" class="hit" data-post="5" style="left:213.33px;top:132.14px" aria-label="Ver post 6"><i class="hit-ic"></i></button>
+            <button type="button" class="hit" data-post="6" style="left:0;top:264.29px" aria-label="Ver post 7"><i class="hit-ic"></i></button>
+            <button type="button" class="hit" data-post="7" style="left:106.67px;top:264.29px" aria-label="Ver post 8"><i class="hit-ic"></i></button>
+            <button type="button" class="hit" data-post="8" style="left:213.33px;top:264.29px" aria-label="Ver post 9"><i class="hit-ic"></i></button>
+          </div>
+          <button type="button" class="hit hit-hero" data-post="0" aria-label="Ver el post pinneado"><i class="hit-ic big"></i></button>
+          <p class="hint"><i class="hint-dot"></i><span data-split="word">Hacé clic en un post de la grilla o en el post pinneado para verlo en grande</span></p>
+          <p class="cap" data-split="word" style="left:1157px;width:713px;text-align:center">Post Pinneado · Video · 1080 × 1350</p>
         </article>
 
         <!-- 03 · Mail · Newsletter -->
         <article class="slide light" data-title="Mail · Newsletter" data-bg="#e1e1e1">
-          <div class="tag"><i class="dot"></i><span class="a" style="--i:0">Mail</span></div>
-          <div class="folio a" style="--i:0">03 / 04</div>
-          <h1 class="title"><span class="mask"><span class="rise" style="--i:1">Newsletter</span></span></h1>
+          <div class="tag"><i class="dot"></i><span data-split="char">Mail</span></div>
+          <div class="folio" data-split="char">03 / 04</div>
+          <h1 class="title"><span class="mask"><span class="rise" data-split="rise">Newsletter</span></span></h1>
 
           <img class="pic mail-desktop z" style="--i:2" src="assets/mail-desktop.png" alt="Newsletter en desktop: Regalos con Magia · 20% OFF en Kids">
-          <p class="cap a" style="--i:4;left:50px">Desktop · 1440 × 900</p>
+          <p class="cap" data-split="word" style="left:50px">Desktop · 1440 × 900</p>
 
+          <div class="mscroll desk z" style="--i:3" data-sync="0" aria-label="Newsletter desktop: deslizá para ver todo"><div class="mscroll-in"><img class="mail-img" alt="Newsletter completo" draggable="false"></div></div>
           <div class="scroll a" style="--i:5;left:1232px"><svg width="19" height="36" viewBox="0 0 19 36" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 2l7.5 7 7.5-7M2 13l7.5 7 7.5-7M2 24l7.5 7 7.5-7"/></svg><span>SCROLL DOWN</span></div>
 
           <img class="pic mail-mobile z" style="--i:3" src="assets/mail-mobile.png" alt="Newsletter en mobile">
-          <p class="cap a" style="--i:4;left:1400px;width:400px;text-align:center">Mobile · 1080 x 1920</p>
+          <p class="cap" data-split="word" style="left:1400px;width:400px;text-align:center">Mobile · 1080 x 1920</p>
 
+          <div class="mscroll mob z" style="--i:3" data-sync="1" aria-label="Newsletter mobile: deslizá para ver todo"><div class="mscroll-in"><img class="mail-img" alt="Newsletter completo" draggable="false"></div></div>
           <div class="scroll a" style="--i:5;left:1853px"><svg width="19" height="36" viewBox="0 0 19 36" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 2l7.5 7 7.5-7M2 13l7.5 7 7.5-7M2 24l7.5 7 7.5-7"/></svg><span>SCROLL DOWN</span></div>
         </article>
 
         <!-- 04 · Cierre -->
         <article class="slide white" data-title="Cierre" data-bg="#ffffff">
-          <div class="fg t-top l"><span class="a" style="--i:0">COSTA RICA 5867</span></div>
-          <div class="fg t-top c"><span class="a" style="--i:1">PALERMO, CABA</span></div>
-          <div class="fg t-top r"><span class="a" style="--i:2">ARGENTINA</span></div>
-          <div class="wohl"><span class="mask"><span class="rise" style="--i:2">WOHL.CO</span></span></div>
+          <div class="fg t-top l"><span data-split="char">COSTA RICA 5867</span></div>
+          <div class="fg t-top c"><span data-split="char">PALERMO, CABA</span></div>
+          <div class="fg t-top r"><span data-split="char">ARGENTINA</span></div>
+          <div class="wohl"><span class="mask"><span class="rise" data-split="big">WOHL.CO</span></span></div>
         </article>
 
       </div>
@@ -85,6 +101,16 @@
         <button type="button" class="pill" id="open-overview"><span class="tb">Ver todo</span></button>
       </div>
     </div>
+  </div>
+
+
+  <div id="viewer" hidden role="dialog" aria-label="Visor de posts" aria-modal="true">
+    <div class="v-top"><span class="v-count"><span class="tb" id="v-count">01 / 09</span></span><button type="button" class="pill" id="v-close"><span class="tb">Cerrar</span></button></div>
+    <button type="button" class="v-nav prev" id="v-prev" aria-label="Post anterior"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.5 3.5L6 10l6.500 6.500"/></svg></button>
+    <button type="button" class="v-nav next" id="v-next" aria-label="Post siguiente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.500 3.500L14 10l-6.500 6.500"/></svg></button>
+    <div class="v-stage" id="v-stage"><img id="v-img" alt="" draggable="false"></div>
+    <div class="v-thumbs" id="v-thumbs"></div>
+    <div class="v-foot"><span class="tb">Post · 1080 × 1350</span><span class="v-keys"><kbd><span class="tb">←</span></kbd><kbd><span class="tb">→</span></kbd><span class="tb ml">Navegar</span><kbd><span class="tb">Esc</span></kbd><span class="tb ml">Cerrar</span></span></div>
   </div>
 
   <div id="overview" hidden>
