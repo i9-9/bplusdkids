@@ -253,6 +253,7 @@
     return { vp: vp, inner: vp.firstChild, y: 0, target: 0, max: 0 };
   });
   var interacted = false, raf = 0;
+  function markSeen() { interacted = true; Array.prototype.forEach.call(document.querySelectorAll("#canvas .scroll"), function (e) { e.classList.add("seen"); }); }
   function scaleNow() { return stage.clientWidth / W; }
   function measure() {
     scrollers.forEach(function (s) { s.max = Math.max(0, s.inner.offsetHeight - s.vp.clientHeight); });
@@ -274,7 +275,7 @@
   }
   scrollers.forEach(function (s) {
     var drag = null;
-    function by(dy) { var m = s.max || 1; ratioSet((s.target + dy) / m); interacted = true; }
+    function by(dy) { var m = s.max || 1; ratioSet((s.target + dy) / m); markSeen(); }
     s.vp.addEventListener("wheel", function (e) {
       if (!s.max) return;
       var atEnd = (e.deltaY > 0 && s.target >= s.max - 0.5) || (e.deltaY < 0 && s.target <= 0.5);
@@ -286,7 +287,7 @@
       drag = { y: e.clientY, t: s.target }; s.vp.classList.add("grabbing"); s.vp.setPointerCapture(e.pointerId); e.stopPropagation();
     });
     s.vp.addEventListener("pointermove", function (e) {
-      if (!drag) return; interacted = true;
+      if (!drag) return; markSeen();
       ratioSet((drag.t - (e.clientY - drag.y) / scaleNow()) / s.max);
     });
     function end(e) { if (!drag) return; drag = null; s.vp.classList.remove("grabbing"); }

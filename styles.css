@@ -53,8 +53,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:1;transform:translateY(105%)}to{opacity:1;transform:none}}
 @keyframes zoom{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:none}}
-.scroll.a{animation-name:fadeS}
-.slide.on .scroll.a{animation-name:fadeS}
 @keyframes fadeS{from{opacity:0}to{opacity:1}}
 .static .a,.static .rise,.static .z{animation:none!important;opacity:1!important;transform:none!important}
 .static{opacity:1!important;visibility:visible!important;filter:none!important}
@@ -137,8 +135,10 @@ kbd{display:inline-flex;height:18px;min-width:18px;align-items:center;justify-co
 .mscroll.mob{left:1441px;top:497px;width:318px;height:443px}
 .mscroll-in{will-change:transform}
 .mscroll-in img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-.scroll svg{animation:nudge 1.8s ease-in-out 2.6s 4}
-@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.slide.on .scroll.a{animation:fadeS .6s cubic-bezier(.22,1,.36,1) both,blink 1.5s ease-in-out 1.2s infinite}
+.slide.on .scroll.a.seen{animation:none;opacity:1;transition:opacity .4s ease}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.slide.on .scroll.a{animation:fadeS .01ms both}}
 
 /* ---------- visor de posts ---------- */
 #viewer{position:absolute;inset:0;z-index:60;background:#101010;color:#fff;display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .28s ease}
