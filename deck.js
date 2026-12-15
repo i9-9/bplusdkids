@@ -207,7 +207,7 @@
     var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Post " + (i + 1));
     var im = document.createElement("img"); im.alt = ""; im.draggable = false;
     im.onerror = function () { im.onerror = null; im.src = postLo(i); };
-    im.src = i === 0 ? postSrc(0) : postLo(i);
+    im.src = postSrc(i);
     b.appendChild(im); b.addEventListener("click", function () { viewTo(i, i > vcur ? 1 : -1); });
     vthumbs.appendChild(b);
   });
