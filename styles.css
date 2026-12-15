@@ -173,3 +173,6 @@ body[data-viewer] .keys{opacity:0}
 
 .post-vid{object-fit:cover;background:#fff;pointer-events:none}.post-vid[hidden]{display:none}
 .static .post-vid{display:none!important}
+
+/* visor de un solo post: sin navegación ni miniaturas ni contador */
+#viewer .v-nav,#viewer .v-thumbs,#viewer .v-count{display:none!important}

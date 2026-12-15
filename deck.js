@@ -167,7 +167,7 @@
 
 
   /* ================= visor de posts ================= */
-  var POSTS = ["hero", "p17", "p34", "p26", "p14", "p25", "p24", "p22", "p23"];
+  var POSTS = ["hero"]; /* solo se presenta el post de Kids; el resto de la grilla es ilustrativo */
   var vw = $("#viewer"), vimg = $("#v-img"), vthumbs = $("#v-thumbs"), vcur = 0, lastFocus = null, vbusy = false;
   function postSrc(i) { return "assets/posts/" + POSTS[i] + (i === 0 ? ".jpg" : ".jpg"); }
   function postLo(i) { return "assets/posts/" + POSTS[i] + "-lo.png"; }
@@ -195,10 +195,6 @@
     if (heroVideo) {
       if (index === 1 && !viewerOpen) { var p = slideVid.play(); if (p && p.catch) p.catch(function () {}); } else slideVid.pause();
     }
-    // GIF del newsletter (video): solo corre mientras se ve la slide Mail; ambos mockups sincronizados
-    Array.prototype.forEach.call(document.querySelectorAll("#canvas .mail-vid"), function (v) {
-      if (index === 2) { try { v.currentTime = 0; } catch (e) {} var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause();
-    });
   }
   POSTS.forEach(function (p, i) {
     var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Post " + (i + 1));
