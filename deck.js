@@ -68,7 +68,7 @@
     var bg = slides[i].dataset.bg;
     deck.style.backgroundColor = bg;
     $("#rotate").classList.toggle("dk", bg === "#101010");
-    index = i; paintNav(); onSlide(i);
+    index = i; paintNav(); onSlide(i); if (typeof syncSlideVideo === "function") syncSlideVideo();
     if (location.hash !== "#" + (i + 1)) history.replaceState(null, "", "#" + (i + 1));
   }
   function go(i) {
@@ -87,7 +87,7 @@
       var it = document.createElement("button");
       it.type = "button"; it.className = "ov-item"; it.setAttribute("data-i", i);
       var th = document.createElement("div"); th.className = "ov-thumb";
-      var c = s.cloneNode(true); c.classList.add("static"); c.classList.remove("on"); th.appendChild(c);
+      var c = s.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll("video"), function (v) { v.removeAttribute("autoplay"); v.removeAttribute("src"); v.remove(); }); c.classList.add("static"); c.classList.remove("on"); th.appendChild(c);
       it.appendChild(th);
       var m = document.createElement("div"); m.className = "ov-meta";
       m.innerHTML = "<span>" + String(i + 1).padStart(2, "0") + "</span><span>" + s.dataset.title + "</span>";
@@ -183,6 +183,26 @@
     img.onerror = function () { img.onerror = null; img.src = postLo(i); };
     img.src = postSrc(i);
   }
+  /* el post pinneado es un video: si assets/posts/hero.mp4 existe se reproduce, si no se muestra el still */
+  var vvid = $("#v-vid"), slideVid = document.querySelector("#canvas .post-vid"), heroVideo = false;
+  function setMedia(i) {
+    var useVid = i === 0 && heroVideo;
+    vvid.hidden = !useVid; vimg.hidden = useVid;
+    if (useVid) { if (!vvid.getAttribute("src")) vvid.src = "assets/posts/hero.mp4"; vvid.currentTime = 0; var p = vvid.play(); if (p && p.catch) p.catch(function () {}); }
+    else { vvid.pause(); setImg(vimg, i); }
+  }
+  (function probeHero() {
+    var pv = document.createElement("video"); pv.muted = true; pv.preload = "auto";
+    pv.addEventListener("loadeddata", function () {
+      heroVideo = true;
+      slideVid.src = "assets/posts/hero.mp4"; slideVid.hidden = false; syncSlideVideo();
+    });
+    pv.src = "assets/posts/hero.mp4";
+  })();
+  function syncSlideVideo() {
+    if (!heroVideo) return;
+    if (index === 1 && !viewerOpen) { var p = slideVid.play(); if (p && p.catch) p.catch(function () {}); } else slideVid.pause();
+  }
   POSTS.forEach(function (p, i) {
     var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Post " + (i + 1));
     var im = document.createElement("img"); im.alt = ""; im.draggable = false;
@@ -197,22 +217,22 @@
     var cur = vthumbs.children[vcur]; if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
   }
   function openViewer(i) {
-    lastFocus = document.activeElement; vcur = i; setImg(vimg, i); vimg.classList.remove("out"); paintViewer();
+    lastFocus = document.activeElement; vcur = i; setMedia(i); vimg.classList.remove("out"); vvid.classList.remove("out"); paintViewer(); syncSlideVideo();
     vw.hidden = false; viewerOpen = true; document.body.dataset.viewer = "1";
     requestAnimationFrame(function () { vw.classList.add("in"); }); $("#v-close").focus({ preventScroll: true });
   }
   function closeViewer() {
-    vw.classList.remove("in"); viewerOpen = false; delete document.body.dataset.viewer;
+    vw.classList.remove("in"); viewerOpen = false; vvid.pause(); syncSlideVideo(); delete document.body.dataset.viewer;
     setTimeout(function () { if (!viewerOpen) vw.hidden = true; }, 280);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   function viewTo(i, dir) {
     i = (i + POSTS.length) % POSTS.length; if (i === vcur || vbusy) return; vbusy = true;
-    vimg.classList.add("out", dir > 0 ? "l" : "r");
+    [vimg, vvid].forEach(function (m) { m.classList.add("out", dir > 0 ? "l" : "r"); });
     setTimeout(function () {
-      vcur = i; setImg(vimg, i); paintViewer();
-      vimg.classList.remove("l"); vimg.classList.add(dir > 0 ? "r" : "l");
-      requestAnimationFrame(function () { requestAnimationFrame(function () { vimg.classList.remove("out", "l", "r"); vbusy = false; }); });
+      vcur = i; setMedia(i); paintViewer();
+      [vimg, vvid].forEach(function (m) { m.classList.remove("l"); m.classList.add(dir > 0 ? "r" : "l"); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { [vimg, vvid].forEach(function (m) { m.classList.remove("out", "l", "r"); }); vbusy = false; }); });
     }, 200);
   }
   function viewStep(d) { viewTo(vcur + d, d); }

@@ -16,3 +16,11 @@ Deck web de la presentación **B+D KIDS · REGALOS CON MAGIA** (WOHL para B+D, 1
 ```bash
 python3 -m http.server 8000
 ```
+
+## Assets que se reemplazan por los de Figma
+
+El deck toma estos archivos si existen; si no, usa el still/recorte del PDF:
+
+- `assets/posts/hero.mp4` — video del post pinneado (se reproduce en la slide Redes y en el visor).
+- `assets/posts/p17.jpg p34.jpg p26.jpg p14.jpg p25.jpg p24.jpg p22.jpg p23.jpg` — los 8 posts de la grilla, 1080 × 1350.
+- `assets/mail-full.png` — newsletter completo (frame MAIL_NEWSLETTER, 1200 × 3331). Con esta imagen ambas versiones (desktop y mobile) se scrollean.
