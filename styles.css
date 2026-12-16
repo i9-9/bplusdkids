@@ -38,8 +38,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pic{position:absolute;display:block;user-select:none;-webkit-user-drag:none}
 .phone-grilla{left:20px;top:270px;width:410px}
 .post{left:1157px;top:109px;width:713px;height:891px}
-.mail-desktop{left:20px;top:280px;width:1200px}
-.mail-mobile{left:1400px;top:270px;width:410px}
+.mail-desktop{left:50px;top:300px;width:1136px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.13)) drop-shadow(0 2px 5px rgba(0,0,0,.07))}
+.mail-mobile{left:1430px;top:300px;width:340px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.16)) drop-shadow(0 2px 5px rgba(0,0,0,.08))}
 .scroll{position:absolute;top:549px;width:19px;display:flex;flex-direction:column;align-items:center;gap:34px;color:#a3a3a3;font-family:"HN",sans-serif;font-size:22.8px}
 .scroll svg{flex:none}.scroll span{writing-mode:vertical-rl;transform:translateX(3.5px) rotate(180deg);white-space:nowrap;letter-spacing:.01em;line-height:19px;width:19px;text-align:start}
 
